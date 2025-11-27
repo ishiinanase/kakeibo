@@ -1,0 +1,66 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}統計{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4" style="color: #ffd700;">支出の統計（日ごと）</h2>
+<p class="text-center fw-bold" style="color: #fff;">総支出: {{ total_spent }}円</p>
+
+<div class="charin-card p-4">
+    <canvas id="dailyChart" width="400" height="200"></canvas>
+</div>
+
+<style>
+.charin-card {
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    padding: 20px;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('dailyChart').getContext('2d');
+
+    const labels = JSON.parse('{{ daily_labels|safe|escapejs }}');
+    const data = JSON.parse('{{ daily_totals|safe|escapejs }}');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: '日ごとの支出',
+                data: data,
+                backgroundColor: 'rgba(255, 215, 0, 0.3)',
+                borderColor: 'rgba(255, 215, 0, 1)',
+                borderWidth: 2,
+                pointBackgroundColor: '#ffd700',
+                pointBorderColor: '#ffd700',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#fff' },
+                    grid: { color: 'rgba(255,255,255,0.1)' }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: '#fff' },
+                    grid: { color: 'rgba(255,255,255,0.1)' }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}家計簿一覧{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4" style="color: #ffd700;">家計簿一覧</h2>
+
+{% if daily_limit %}
+<div class="alert text-center" style="background-color: #333; color: #ffd700; font-weight: bold;">
+    今日の上限: {{ daily_limit }}円 / 今日の支出: {{ today_spent }}円
+</div>
+{% endif %}
+
+{% if goal_amount %}
+<div class="alert text-center" style="background-color: #333; color: #ffd700; font-weight: bold;">
+    目標: {{ goal_amount }}円
+    {% if remaining != None %}
+        / 今日の支出: {{ today_spent }}円
+        <br>目標まで残り: {{ remaining }}円
+    {% endif %}
+</div>
+{% endif %}
+
+<a href="{% url 'charinpon:post' %}" class="btn mb-4" style="background-color: #ffd700; color: #1c1c1c; font-weight: bold;">新しい記録を追加</a>
+
+<div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4">
+        <div class="charin-card p-3 position-relative">
+            <img src="{{ post.photo.url }}" class="card-img-top mb-2" alt="{{ post.title }}" style="border-radius: 10px;">
+            <div class="card-body">
+                <h5 class="card-title fw-bold" style="color: #ffd700;">{{ post.title }}</h5>
+                <p class="card-text" style="color: #fff;">{{ post.amount }}円 / カテゴリ: {{ post.category }}</p>
+                <p class="card-text"><small style="color: #ccc;">{{ post.posted_at|date:"Y-m-d H:i" }}</small></p>
+                <a href="{% url 'charinpon:delete_photo' post.pk %}" class="btn btn-sm btn-danger mt-2">削除</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: #ffd700;">まだ記録がありません。</p>
+    {% endfor %}
+</div>
+
+<style>
+.charin-card {
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.charin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+}
+.card-body {
+    text-align: center;
+}
+.btn {
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

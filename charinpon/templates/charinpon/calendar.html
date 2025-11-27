@@ -1,0 +1,114 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}カレンダー{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4">支出カレンダー</h2>
+
+<div id="calendar" class="calendar"></div>
+
+<style>
+.calendar {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    background: #1c1c1c;
+    padding: 20px;
+    color: #ffd700;
+    border-radius: 12px;
+}
+
+.calendar table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.calendar th {
+    background: #333;
+    padding: 10px;
+    color: #ffd700;
+}
+
+.calendar td {
+    height: 100px;
+    vertical-align: top;
+    padding: 5px;
+    border: 1px solid #555;
+    background: #222;
+    color: #fff;
+}
+
+.day-number {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.expense {
+    font-size: 0.8em;
+    color: #00ffae;
+}
+</style>
+
+<script>
+// === Django から渡されたデータ ===
+const year = {{ year }};
+const month = {{ month }};
+const dayPosts = {{ day_posts|safe }};
+console.log("dayPosts:", dayPosts);
+
+// === カレンダー生成 ===
+function generateCalendar(y, m) {
+    const container = document.getElementById("calendar");
+    container.innerHTML = "";
+
+    const date = new Date(y, m - 1, 1);
+    const firstDay = date.getDay();
+    const lastDate = new Date(y, m, 0).getDate();
+
+    let html = "<table>";
+    html += `
+        <thead>
+            <tr>
+                <th>日</th><th>月</th><th>火</th><th>水</th>
+                <th>木</th><th>金</th><th>土</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    let day = 1;
+
+    for (let row = 0; row < 6; row++) {
+        html += "<tr>";
+
+        for (let col = 0; col < 7; col++) {
+            if (row === 0 && col < firstDay) {
+                html += "<td></td>"; 
+            } else if (day > lastDate) {
+                html += "<td></td>";
+            } else {
+                html += `<td>
+                    <div class="day-number">${day}</div>
+                `;
+
+                if (dayPosts[String(day)]) {
+                    dayPosts[String(day)].forEach(post => {
+                        html += `<div class="expense">・${post.amount}円 (${post.title})</div>`;
+                    });
+                }
+
+                html += "</td>";
+                day++;
+            }
+        }
+        html += "</tr>";
+    }
+
+    html += "</tbody></table>";
+    container.innerHTML = html;
+}
+
+generateCalendar(year, month);
+</script>
+{% endblock %}

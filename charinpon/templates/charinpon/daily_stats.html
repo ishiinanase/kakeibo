@@ -1,0 +1,92 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}日ごとの支出グラフ{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4">今月の日別支出グラフ</h2>
+
+<!-- グラフ表示 -->
+<div class="charin-card p-4 mb-4">
+    <canvas id="dailyChart" style="background-color: #1c1c1c; border-radius: 10px;"></canvas>
+</div>
+
+<!-- 家計簿一覧 -->
+<h2 class="text-center mb-4">家計簿一覧</h2>
+<div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4">
+        <div class="charin-card p-3">
+            <img src="{{ post.photo.url }}" class="card-img-top mb-2" alt="{{ post.title }}" style="border-radius: 10px;">
+            <div class="card-body">
+                <h5 class="card-title fw-bold" style="color: #ffd700;">{{ post.title }}</h5>
+                <p class="card-text" style="color: #fff;">価格: {{ post.amount }}円</p>
+                <p class="card-text" style="color: #ccc;">詳細: {{ post.detail }}</p>
+                <p class="card-text"><small style="color: #aaa;">{{ post.posted_at|date:"Y-m-d H:i" }}</small></p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: #ffd700;">まだ記録がありません。</p>
+    {% endfor %}
+</div>
+
+<style>
+.charin-card {
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.charin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+}
+.card-body {
+    text-align: center;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var ctx = document.getElementById('dailyChart').getContext('2d');
+
+    var labels = JSON.parse('{{ days|safe|escapejs }}');
+    var data = JSON.parse('{{ amounts|safe|escapejs }}');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "支出額（円）",
+                data: data,
+                tension: 0.4,
+                borderColor: '#ffd700',
+                backgroundColor: 'rgba(255, 215, 0, 0.2)',
+                borderWidth: 3,
+                pointRadius: 6,
+                pointBackgroundColor: '#ffd700'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#444' },
+                    ticks: { color: '#ffd700' }
+                },
+                x: {
+                    grid: { color: '#444' },
+                    ticks: { color: '#ffd700' }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

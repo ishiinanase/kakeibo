@@ -1,0 +1,19 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}削除確認{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4">支出削除確認</h2>
+
+<div class="card mx-auto" style="max-width: 400px;">
+    <div class="card-body text-center">
+        <p>本当に "{{ object.タイトル }}" を削除しますか？</p>
+        <p>金額: {{ object.価格 }}円</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">削除する</button>
+            <a href="{% url 'charinpon:index' %}" class="btn btn-secondary">キャンセル</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

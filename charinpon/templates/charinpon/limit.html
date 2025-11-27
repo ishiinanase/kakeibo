@@ -1,0 +1,35 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}1日の上限設定{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4" style="color: #ffd700;">1日の上限設定</h2>
+
+<div class="d-flex justify-content-center">
+    <form method="post" class="charin-card p-4 w-100" style="max-width: 400px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-warning w-100 mt-3">保存</button>
+    </form>
+</div>
+
+{% if current_limit %}
+<div class="text-center mt-4">
+    <p style="color: #fff;">現在の1日上限: <span style="color:#ffd700;">{{ current_limit.amount }}円</span></p>
+</div>
+{% endif %}
+
+<style>
+.charin-card {
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+.btn-warning {
+    background-color: #ffd700;
+    border-color: #ffd700;
+    color: #1c1c1c;
+    font-weight: bold;
+}
+</style>
+{% endblock %}

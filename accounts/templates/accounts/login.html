@@ -1,0 +1,14 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}ログイン{% endblock %}
+
+{% block contents %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">ログイン</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-3">ログイン</button>
+    </form>
+</div>
+{% endblock %}

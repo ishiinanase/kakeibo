@@ -1,0 +1,42 @@
+{% extends 'charinpon/base.html' %}
+
+{% block title %}家計簿に追加{% endblock %}
+
+{% block contents %}
+<h2 class="text-center mb-4" style="color: #ffd700;">家計簿に追加</h2>
+
+<div class="d-flex justify-content-center">
+    <form method="post" enctype="multipart/form-data" class="charin-card p-4 w-100" style="max-width:500px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn w-100 mt-3" style="background-color: #ffd700; color: #1c1c1c; font-weight: bold;">保存</button>
+    </form>
+</div>
+
+<style>
+.charin-card {
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+}
+.charin-card input, .charin-card select, .charin-card textarea {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+.charin-card input:focus, .charin-card select:focus, .charin-card textarea:focus {
+    border-color: #ffd700;
+    outline: none;
+}
+.charin-card label {
+    color: #ffd700;
+    font-weight: bold;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}
